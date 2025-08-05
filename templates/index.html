@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📝 Flask ToDo App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Flask ToDo App</h1>
+
+        <!-- Form to Add Task -->
+        <form action="/add" method="POST" class="form-inline">
+            <input type="text" name="content" placeholder="Add new task..." required>
+            <button type="submit">Add</button>
+        </form>
+
+        {% if todos %}
+        <!-- Todo Table -->
+        <table class="todo-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Task</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for todo in todos %}
+                <tr>
+                    <td>{{ todo.id }}</td>
+                    <td>
+                        <form action="/update/{{ todo.id }}" method="POST" class="update-form">
+                            <input type="text" name="content_{{ todo.id }}" value="{{ todo.content }}" required>
+                            <button type="submit">Update</button>
+                        </form>
+                    </td>
+                    <td>{{ todo.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+                    <td>
+                        <a href="/delete/{{ todo.id }}" class="delete-btn" onclick="return confirm('Are you sure?')">❌ Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Export CSV Button -->
+        <div class="download">
+            <a href="/export_csv"><button class="download-btn">⬇️ Download CSV</button></a>
+        </div>
+
+        {% else %}
+        <p class="no-task">No tasks yet. Start adding!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+
