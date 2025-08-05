@@ -22,20 +22,6 @@ A simple and lightweight To-Do application built with **Flask**. This app allows
 
 ---
 
-## 📦 Project Structure
-
-flask-todo/
-├── app.py # Main application file
-├── models.py # (Optional) DB models
-├── requirements.txt # Python dependencies
-├── instance/ # SQLite database file location
-├── templates/ # HTML templates
-├── static/ # CSS and JS
-├── pycache/ # Python cache
-└── README.md
-
-
----
 
 ## ⚙️ Setup Instructions
 
